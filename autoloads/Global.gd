@@ -11,7 +11,7 @@ var does_capturing_score: bool = false
 var is_p1_turn: bool = true # Typically P1 (Black) starts in Go
 
 
-var black_start_stone_count: int = 1
+var black_start_stone_count: int = 2
 var white_start_stone_count: int = 3
 
 

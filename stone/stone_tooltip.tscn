@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c0cvxbaiyarn4"]
+
+[ext_resource type="Texture2D" uid="uid://cf8rvbbfyuv4t" path="res://stone/TooltipPopup.png" id="1_8p30y"]
+[ext_resource type="Texture2D" uid="uid://brs7ucy6eho0n" path="res://stone/StoneWhiteDebug.png" id="2_86v13"]
+
+[node name="StoneTooltip" type="Node2D" unique_id=1557654345]
+
+[node name="TooltipPopup" type="Sprite2D" parent="." unique_id=1675966930]
+position = Vector2(136, -134)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("1_8p30y")
+
+[node name="StoneWhiteDebug" type="Sprite2D" parent="." unique_id=440490482]
+position = Vector2(138, -138)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_86v13")

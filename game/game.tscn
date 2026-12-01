@@ -29,6 +29,7 @@ mouse_filter = 2
 color = Color(0.9647059, 0.8784314, 0.70980394, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1627936826]
+zoom = Vector2(0.8, 0.8)
 
 [node name="InputHandler" type="Node2D" parent="." unique_id=1096041721 node_paths=PackedStringArray("p1_start_spot", "p2_start_spot", "trajectory_trace_handler")]
 script = ExtResource("2_e2o6t")

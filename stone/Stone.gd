@@ -8,6 +8,7 @@ var stone_ID: int = 0
 @export var stone_polygon_2d: Polygon2D
 @export var outline_polygon_2d: Polygon2D
 @export var cpu_particles_2d: CPUParticles2D
+@export var stone_sprite: Sprite2D
 
 @export_group("Stone Properties")
 @export var fill_color: Color = Color.WHITE
@@ -16,6 +17,8 @@ var stone_ID: int = 0
 @export var point_value: int = 1
 @export var can_be_captured: bool = true
 @export var aero_torque_strength: float = 5.0
+@export var convert_anim_time: float = 0.35
+@export var stone_material: ShaderMaterial
 
 @export_group("Team Roles")
 @export var scores_for_teams: Array[String] = []
@@ -40,6 +43,8 @@ var current_family: Array[Stone] = []
 # --- Lifecycle ---
 
 func _ready() -> void:
+	_ensure_material()
+	
 	stone_ID = Global.next_stone_ID
 	if Global.debug_stoneID_on:
 		stone_id_label.visible = true
@@ -71,6 +76,7 @@ func _ready() -> void:
 		add_to_group(group)
 	
 	stone_manager.update_stone_score()
+	update_invert_shader()
 
 func _physics_process(_delta: float) -> void:
 	if not freeze:
@@ -111,6 +117,29 @@ func _on_body_entered(body: Node) -> void:
 				body.check_for_connect_captures()
 
 
+var convert_tween: Tween
+
+func set_converted(target: float, animate: bool = true) -> void:
+	_ensure_material()
+	if stone_material == null:
+		return
+	if convert_tween:
+		convert_tween.kill()
+	
+	if not animate:
+		stone_material.set_shader_parameter("converted", target)
+		return
+	
+	var current = stone_material.get_shader_parameter("converted")
+	if current == null:
+		current = 0.0
+	
+	convert_tween = create_tween()
+	convert_tween.tween_method(
+		func(v: float): stone_material.set_shader_parameter("converted", v),
+		current, target, convert_anim_time
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
 func check_for_connect_captures() -> void:
 	var capture_count: int = 0
 	for body in connected_bodies:
@@ -118,10 +147,12 @@ func check_for_connect_captures() -> void:
 			capture_count += 1
 		elif is_in_group("P1_Scoring") and body.is_in_group("P2_Capturing"):
 			capture_count += 1
-		
-		if capture_count >= Global.connected_capturers_amount:
-			on_captured()
-			return
+	
+	var needed: int = max(1, Global.connected_capturers_amount)
+	set_converted(clampf(float(capture_count) / needed, 0.0, 1.0))
+	
+	if capture_count >= needed:
+		on_captured()
 
 func create_rope_joint(body: Node, joint_distance: float) -> void:
 	var rope_joint = rope_joint_scene.instantiate()
@@ -156,6 +187,7 @@ func on_captured() -> void:
 		return
 	
 	cpu_particles_2d.emitting = true
+	set_converted(0.0, false)
 	
 	if is_in_group("P1_Scoring"):
 		remove_from_group("P1_Scoring")
@@ -201,6 +233,8 @@ func assign_team(
 	for group in captures_with_teams:
 		if not is_in_group(group):
 			add_to_group(group)
+	
+	update_invert_shader()
 
 func debug_set_color(new_color: Color) -> void:
 	fill_color = new_color
@@ -210,4 +244,28 @@ func debug_set_color(new_color: Color) -> void:
 func disconnect_from(body: Stone) -> void:
 	connected_bodies.erase(body)
 	body.connected_bodies.erase(self)
-	pass
+	check_for_connect_captures()
+	if is_instance_valid(body):
+		body.check_for_connect_captures()
+
+
+var _material_ready: bool = false
+
+func _ensure_material() -> void:
+	if _material_ready:
+		return
+	if stone_material == null or stone_sprite == null:
+		push_error("Stone: assign stone_material and stone_sprite in the inspector")
+		return
+	stone_material = stone_material.duplicate()
+	stone_sprite.material = stone_material
+	stone_material.set_shader_parameter("converted", 0.0)
+	_material_ready = true
+
+
+func update_invert_shader() -> void:
+	_ensure_material()
+	if stone_material:
+		# P1 stones are black, P2 stones are white
+		var is_black: bool = scores_for_teams.has("P1_Scoring")
+		stone_material.set_shader_parameter("invert", is_black)
