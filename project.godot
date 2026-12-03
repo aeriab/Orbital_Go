@@ -39,6 +39,7 @@ connectable=""
 stone_manager=""
 physics_bodies=""
 rope_joint=""
+stone_hover_tooltip=""
 
 [input]
 

@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://c4yr47v1jghcx" path="res://stone/invert_and_creep.gdshader" id="2_6nhxg"]
 [ext_resource type="PackedScene" uid="uid://bntjjx23sp6rh" path="res://stone/Rope/rope_joint_2d.tscn" id="2_186hi"]
 [ext_resource type="Texture2D" uid="uid://bl887oknk2qod" path="res://stone/WhiteSmallBasic/StoneWhiteSmallBasic(0).png" id="3_6nhxg"]
+[ext_resource type="Script" uid="uid://dieytn50rspp6" path="res://stone/handle_tooltip.gd" id="6_qjhbb"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2jb1u"]
 friction = 0.0
@@ -29,6 +30,7 @@ radius = 0.1
 self_modulate = Color(0.2393471, 0.23934716, 0.23934707, 1)
 z_as_relative = false
 collision_layer = 3
+input_pickable = true
 physics_material_override = SubResource("PhysicsMaterial_2jb1u")
 gravity_scale = 0.0
 continuous_cd = 1
@@ -112,4 +114,9 @@ text = "001"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="HandleTooltip" type="Node2D" parent="." unique_id=762206714]
+script = ExtResource("6_qjhbb")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="mouse_entered" from="." to="HandleTooltip" method="_on_stone_mouse_entered"]
+[connection signal="mouse_exited" from="." to="HandleTooltip" method="_on_stone_mouse_exited"]
