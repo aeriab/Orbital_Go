@@ -12,13 +12,19 @@
 [ext_resource type="Script" uid="uid://bsvee1l800qik" path="res://game/ring_spawner.gd" id="12_qf6n1"]
 [ext_resource type="Script" uid="uid://cwji2v0twkovj" path="res://game/p_2_automatic_spawner.gd" id="12_vsp63"]
 [ext_resource type="Script" uid="uid://skyb4j7q7w8q" path="res://game/rope_points_manager.gd" id="13_vsp63"]
+[ext_resource type="Shader" uid="uid://cim1t264f1oi1" path="res://game/tooltip_invert.gdshader" id="14_4cobl"]
 [ext_resource type="Script" uid="uid://bcgom7m2td08q" path="res://game/testing_buttons.gd" id="14_b686c"]
+[ext_resource type="Script" uid="uid://rmqj8h534kxr" path="res://game/stone_hover_tooltip.gd" id="14_ee6o4"]
 [ext_resource type="Texture2D" uid="uid://cf8rvbbfyuv4t" path="res://stone/TooltipPopup.png" id="14_hb504"]
 [ext_resource type="Texture2D" uid="uid://brs7ucy6eho0n" path="res://stone/StoneWhiteDebug.png" id="15_hb504"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dakft"]
 resource_local_to_scene = true
 radius = 350.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ln7ps"]
+shader = ExtResource("14_4cobl")
+shader_parameter/invert = true
 
 [node name="Game" type="Node2D" unique_id=1042450003]
 
@@ -107,15 +113,20 @@ wait_for_p2_time = 2.0
 script = ExtResource("13_vsp63")
 
 [node name="StoneHoverTooltip" type="Node2D" parent="." unique_id=785586379 groups=["stone_hover_tooltip"]]
+visible = false
+material = SubResource("ShaderMaterial_ln7ps")
+script = ExtResource("14_ee6o4")
 
 [node name="TooltipPopup" type="Sprite2D" parent="StoneHoverTooltip" unique_id=1443665819]
 z_index = 2
+use_parent_material = true
 position = Vector2(150, -150)
 scale = Vector2(0.16, 0.16)
 texture = ExtResource("14_hb504")
 
-[node name="StoneWhiteDebug" type="Sprite2D" parent="StoneHoverTooltip" unique_id=1209221077]
+[node name="StoneDescriptiveImage" type="Sprite2D" parent="StoneHoverTooltip" unique_id=1209221077]
 z_index = 2
+use_parent_material = true
 position = Vector2(150, -150)
 scale = Vector2(0.625, 0.625)
 texture = ExtResource("15_hb504")
