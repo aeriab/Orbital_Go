@@ -73,7 +73,6 @@ process_mode = 4
 position = Vector2(0, -360)
 
 [node name="GameCanvasLayer" parent="." unique_id=1682578805 instance=ExtResource("6_dakft")]
-visible = false
 
 [node name="EndCanvasLayer" parent="." unique_id=81199329 instance=ExtResource("5_l8g03")]
 visible = false

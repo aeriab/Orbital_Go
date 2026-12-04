@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://bwr7a38eggnl5"]
 
 [ext_resource type="Script" uid="uid://cmvg4m61ftwlo" path="res://game/GameUI/game_canvas_layer.gd" id="1_ye4fk"]
+[ext_resource type="Script" uid="uid://gd0ukntmtt0" path="res://game/GameUI/hand_control.gd" id="2_h3kmo"]
 [ext_resource type="Shader" uid="uid://pp8mins4qnry" path="res://game/GameUI/vignette_rect.gdshader" id="2_sj0dk"]
+[ext_resource type="PackedScene" uid="uid://dy56al0y2nrgt" path="res://stone_card/StoneCard.tscn" id="3_j20el"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sj0dk"]
 shader = ExtResource("2_sj0dk")
@@ -17,18 +19,59 @@ shader_parameter/inner_radius = 0.22
 shader_parameter/outer_radius = 4.14
 shader_parameter/base_color = Color(0, 0, 0, 1)
 
-[node name="GameCanvasLayer" type="CanvasLayer" unique_id=1682578805 node_paths=PackedStringArray("p1_label", "p2_label", "round_label", "your_turn_label", "white_turn_label", "black_turn_label")]
+[node name="GameCanvasLayer" type="CanvasLayer" unique_id=1682578805]
 script = ExtResource("1_ye4fk")
-p1_label = NodePath("P1ScoreLabel")
-p2_label = NodePath("P2ScoreLabel")
-round_label = NodePath("RoundLabel")
-your_turn_label = NodePath("YourTurnLabel")
-white_turn_label = NodePath("WhiteTurnLabel")
-black_turn_label = NodePath("BlackTurnLabel")
 
-[node name="White_Vignette_ColorRect" type="ColorRect" parent="." unique_id=574334174]
+[node name="HandControl" type="Control" parent="." unique_id=1313318574 node_paths=PackedStringArray("valid_cast_region")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_h3kmo")
+valid_cast_region = NodePath("../ValidCastRegion")
+
+[node name="StoneCard" parent="HandControl" unique_id=229002782 instance=ExtResource("3_j20el")]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 370.0
+offset_right = 274.0
+offset_bottom = 550.0
+selected_scale = 1.2
+hover_scale = 1.5
+
+[node name="StoneCard2" parent="HandControl" unique_id=1321912511 instance=ExtResource("3_j20el")]
+layout_mode = 0
+offset_left = 771.0
+offset_top = -40.0
+offset_right = 951.0
+offset_bottom = 140.0
+selected_scale = 1.2
+hover_scale = 1.5
+
+[node name="StoneCard3" parent="HandControl" unique_id=1249193132 instance=ExtResource("3_j20el")]
+layout_mode = 0
+offset_left = 1512.0
+offset_top = 746.0
+offset_right = 1692.0
+offset_bottom = 926.0
+selected_scale = 1.2
+hover_scale = 1.5
+
+[node name="OldControl" type="Control" parent="." unique_id=143572336]
+process_mode = 4
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="White_Vignette_ColorRect" type="ColorRect" parent="OldControl" unique_id=574334174]
 visible = false
 material = SubResource("ShaderMaterial_sj0dk")
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -36,8 +79,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Black_Vignette_ColorRect" type="ColorRect" parent="." unique_id=1355134808]
+[node name="Black_Vignette_ColorRect" type="ColorRect" parent="OldControl" unique_id=1355134808]
 material = SubResource("ShaderMaterial_ye4fk")
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -45,7 +89,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="P1ScoreLabel" type="Label" parent="." unique_id=1336823343]
+[node name="P1ScoreLabel" type="Label" parent="OldControl" unique_id=1336823343]
+layout_mode = 0
 offset_left = 50.0
 offset_top = 50.0
 offset_right = 1434.0
@@ -57,9 +102,9 @@ theme_override_constants/shadow_offset_y = 0
 theme_override_constants/shadow_outline_size = 17
 theme_override_font_sizes/font_size = 90
 text = "Score: 0"
-metadata/_edit_use_anchors_ = true
 
-[node name="P2ScoreLabel" type="Label" parent="." unique_id=220344554]
+[node name="P2ScoreLabel" type="Label" parent="OldControl" unique_id=220344554]
+layout_mode = 0
 offset_left = 178.0
 offset_top = 50.0
 offset_right = 1550.0007
@@ -72,9 +117,9 @@ theme_override_constants/shadow_outline_size = 17
 theme_override_font_sizes/font_size = 90
 text = "Score: 0"
 horizontal_alignment = 2
-metadata/_edit_use_anchors_ = true
 
-[node name="RoundLabel" type="Label" parent="." unique_id=837015931]
+[node name="RoundLabel" type="Label" parent="OldControl" unique_id=837015931]
+layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.13625
 offset_top = 776.0
@@ -88,10 +133,10 @@ theme_override_constants/shadow_outline_size = 13
 theme_override_font_sizes/font_size = 60
 text = "Round 1 of 8"
 horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
 
-[node name="YourTurnLabel" type="Label" parent="." unique_id=226599899]
+[node name="YourTurnLabel" type="Label" parent="OldControl" unique_id=226599899]
 visible = false
+layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.13625
 offset_top = 776.0
@@ -108,8 +153,9 @@ text = "Your Turn"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="WhiteTurnLabel" type="Label" parent="." unique_id=1894376579]
+[node name="WhiteTurnLabel" type="Label" parent="OldControl" unique_id=1894376579]
 visible = false
+layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.13625
 offset_left = 1000.0
@@ -127,8 +173,9 @@ text = "White's Turn"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="BlackTurnLabel" type="Label" parent="." unique_id=486544243]
+[node name="BlackTurnLabel" type="Label" parent="OldControl" unique_id=486544243]
 visible = false
+layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.13625
 offset_top = 776.0
@@ -144,3 +191,13 @@ theme_override_font_sizes/font_size = 50
 text = "Black's Turn"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="ValidCastRegion" type="Control" parent="." unique_id=384920538]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 350.0
+offset_top = -2.0
+offset_right = 1250.0
+offset_bottom = 698.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2

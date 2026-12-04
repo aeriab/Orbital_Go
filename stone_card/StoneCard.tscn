@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dy56al0y2nrgt"]
+
+[ext_resource type="Script" uid="uid://c0bkslmm2mj83" path="res://stone_card/stone_card.gd" id="1_kj3tf"]
+[ext_resource type="Texture2D" uid="uid://ca6wgp3wlba7b" path="res://stone/StoneWhiteBasic.png" id="2_8u0nj"]
+
+[node name="StoneCard" type="Control" unique_id=229002782]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 180.0
+offset_bottom = 180.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("1_kj3tf")
+
+[node name="StoneWhiteBasic" type="Sprite2D" parent="." unique_id=1137359071]
+position = Vector2(1.185, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_8u0nj")
+offset = Vector2(180, 180)
