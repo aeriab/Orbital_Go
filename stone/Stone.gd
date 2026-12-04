@@ -90,7 +90,7 @@ func _physics_process(_delta: float) -> void:
 # --- Physics & Movement ---
 
 func stone_acceleration(pos: Vector2) -> Vector2:
-	return pos.direction_to(Vector2.ZERO) * Global.gravity * 100 * mass
+	return pos.direction_to(Global.center_of_world) * Global.gravity * 100 * mass
 
 # --- Connection Logic ---
 

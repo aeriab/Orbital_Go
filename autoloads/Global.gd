@@ -7,6 +7,8 @@ var both_players_playing: bool = true
 
 var does_capturing_score: bool = false
 
+var center_of_world: Vector2 = Vector2(800.0,450.0)
+
 # --- Game State ---
 var is_p1_turn: bool = true # Typically P1 (Black) starts in Go
 

@@ -67,7 +67,7 @@ joint_mode = 2
 position = Vector2(800, 700)
 
 [node name="P2StartLocation" type="Node2D" parent="." unique_id=765354191]
-position = Vector2(800, 90)
+position = Vector2(800, 200)
 
 [node name="GameCanvasLayer" parent="." unique_id=1682578805 instance=ExtResource("6_dakft")]
 
@@ -78,6 +78,7 @@ visible = false
 position = Vector2(800, 450)
 
 [node name="FinishLineSprite" type="Sprite2D" parent="Zone" unique_id=355937218]
+modulate = Color(1, 1, 1, 0.18039216)
 scale = Vector2(0.17066668, 0.17066668)
 texture = ExtResource("4_4fuuu")
 script = ExtResource("2_dxrkv")
