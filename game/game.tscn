@@ -17,8 +17,6 @@
 [ext_resource type="Script" uid="uid://rmqj8h534kxr" path="res://game/stone_hover_tooltip.gd" id="14_ee6o4"]
 [ext_resource type="Texture2D" uid="uid://cf8rvbbfyuv4t" path="res://stone/TooltipPopup.png" id="14_hb504"]
 [ext_resource type="Texture2D" uid="uid://brs7ucy6eho0n" path="res://stone/StoneWhiteDebug.png" id="15_hb504"]
-[ext_resource type="Texture2D" uid="uid://ca6wgp3wlba7b" path="res://stone/StoneWhiteBasic.png" id="18_pxxsx"]
-[ext_resource type="Texture2D" uid="uid://bl887oknk2qod" path="res://stone/WhiteSmallBasic/StoneWhiteSmallBasic(0).png" id="19_u8s88"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dakft"]
 resource_local_to_scene = true
@@ -31,18 +29,18 @@ shader_parameter/invert = true
 [node name="Game" type="Node2D" unique_id=1042450003]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1093015008]
-offset_left = -5361.0
-offset_top = -4261.0
-offset_right = 4768.0
-offset_bottom = 5868.0
+offset_left = -4561.0
+offset_top = -3811.0
+offset_right = 5568.0
+offset_bottom = 6318.0
 mouse_filter = 2
 color = Color(0.9647059, 0.8784314, 0.70980394, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1627936826]
-zoom = Vector2(0.8, 0.8)
+position = Vector2(800, 450)
 
 [node name="InputHandler" type="Node2D" parent="." unique_id=1096041721 node_paths=PackedStringArray("p1_start_spot", "p2_start_spot", "trajectory_trace_handler")]
-process_mode = 4
+position = Vector2(800, 450)
 script = ExtResource("2_e2o6t")
 p1_stone_scene = ExtResource("1_80nbo")
 p2_stone_scene = ExtResource("1_80nbo")
@@ -55,6 +53,7 @@ rotation_lookahead = 800.0
 ring_color = Color(0.3987929, 0.39879292, 0.3987929, 0.3019608)
 
 [node name="TrajectoryTraceHandler" type="Node2D" parent="." unique_id=1472672657 node_paths=PackedStringArray("trajectory_line")]
+position = Vector2(800, 450)
 script = ExtResource("4_fc0e3")
 trajectory_line = NodePath("TrajectoryLine2D")
 min_alpha = 0.2
@@ -65,12 +64,10 @@ top_level = true
 joint_mode = 2
 
 [node name="P1StartLocation" type="Node2D" parent="." unique_id=1600883736]
-process_mode = 4
-position = Vector2(0, 360)
+position = Vector2(800, 700)
 
 [node name="P2StartLocation" type="Node2D" parent="." unique_id=765354191]
-process_mode = 4
-position = Vector2(0, -360)
+position = Vector2(800, 90)
 
 [node name="GameCanvasLayer" parent="." unique_id=1682578805 instance=ExtResource("6_dakft")]
 
@@ -78,9 +75,10 @@ position = Vector2(0, -360)
 visible = false
 
 [node name="Zone" type="Node2D" parent="." unique_id=12476847]
+position = Vector2(800, 450)
 
 [node name="FinishLineSprite" type="Sprite2D" parent="Zone" unique_id=355937218]
-scale = Vector2(0.239, 0.239)
+scale = Vector2(0.17066668, 0.17066668)
 texture = ExtResource("4_4fuuu")
 script = ExtResource("2_dxrkv")
 
@@ -96,6 +94,7 @@ visible = false
 shape = SubResource("CircleShape2D_dakft")
 
 [node name="TestingButtons" type="Node2D" parent="." unique_id=161186164]
+position = Vector2(800, 450)
 script = ExtResource("14_b686c")
 stone_scene = ExtResource("1_80nbo")
 force_strength = 10000.0
@@ -103,18 +102,22 @@ force_radius = 500.0
 
 [node name="StoneManager" type="Node2D" parent="." unique_id=1392433059 groups=["stone_manager"]]
 z_index = 5
+position = Vector2(800, 450)
 script = ExtResource("11_3vho3")
 
 [node name="RingSpawner" type="Node2D" parent="." unique_id=1633250066]
+position = Vector2(800, 450)
 script = ExtResource("12_qf6n1")
 stone_scene = ExtResource("1_80nbo")
 
 [node name="P2AutomaticSpawner" type="Node2D" parent="." unique_id=874596293 node_paths=PackedStringArray("ring_spawner")]
+position = Vector2(800, 450)
 script = ExtResource("12_vsp63")
 ring_spawner = NodePath("../RingSpawner")
 wait_for_p2_time = 2.0
 
 [node name="RopePointsManager" type="Node2D" parent="." unique_id=1933625760]
+position = Vector2(800, 450)
 script = ExtResource("13_vsp63")
 
 [node name="StoneHoverTooltip" type="Node2D" parent="." unique_id=785586379 groups=["stone_hover_tooltip"]]
@@ -135,18 +138,6 @@ use_parent_material = true
 position = Vector2(150, -150)
 scale = Vector2(0.625, 0.625)
 texture = ExtResource("15_hb504")
-
-[node name="MiddleWhiteSelection" type="Node2D" parent="." unique_id=2043572275]
-position = Vector2(0, 435)
-
-[node name="StoneWhiteSmallBasic" type="Sprite2D" parent="MiddleWhiteSelection" unique_id=597138078]
-scale = Vector2(0.32, 0.32)
-texture = ExtResource("19_u8s88")
-
-[node name="StoneWhiteBasic" type="Sprite2D" parent="MiddleWhiteSelection" unique_id=1689577416]
-visible = false
-scale = Vector2(0.64, 0.64)
-texture = ExtResource("18_pxxsx")
 
 [connection signal="area_entered" from="Zone/ZoneArea2D" to="Zone/ZoneArea2D" method="_on_area_entered"]
 [connection signal="area_exited" from="Zone/ZoneArea2D" to="Zone/ZoneArea2D" method="_on_area_exited"]

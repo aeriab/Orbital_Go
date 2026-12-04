@@ -22,43 +22,43 @@ shader_parameter/base_color = Color(0, 0, 0, 1)
 [node name="GameCanvasLayer" type="CanvasLayer" unique_id=1682578805]
 script = ExtResource("1_ye4fk")
 
-[node name="HandControl" type="Control" parent="." unique_id=1313318574 node_paths=PackedStringArray("valid_cast_region")]
+[node name="HandControl" type="Control" parent="." unique_id=1313318574 node_paths=PackedStringArray("valid_cast_region", "hover_position_control")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 656.0
+offset_bottom = -39.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_h3kmo")
 valid_cast_region = NodePath("../ValidCastRegion")
+hover_position_control = NodePath("../HoverPositionControl")
+selected_scale = 1.25
+selected_lift_px = 25.0
+hover_scale = 0.25
 
 [node name="StoneCard" parent="HandControl" unique_id=229002782 instance=ExtResource("3_j20el")]
 layout_mode = 0
-offset_left = 94.0
-offset_top = 370.0
-offset_right = 274.0
-offset_bottom = 550.0
-selected_scale = 1.2
-hover_scale = 1.5
+offset_left = 49.0
+offset_top = 372.0
+offset_right = 229.0
+offset_bottom = 552.0
 
 [node name="StoneCard2" parent="HandControl" unique_id=1321912511 instance=ExtResource("3_j20el")]
 layout_mode = 0
-offset_left = 771.0
-offset_top = -40.0
-offset_right = 951.0
-offset_bottom = 140.0
-selected_scale = 1.2
-hover_scale = 1.5
+offset_left = 721.0
+offset_top = 311.0
+offset_right = 901.0
+offset_bottom = 491.0
 
 [node name="StoneCard3" parent="HandControl" unique_id=1249193132 instance=ExtResource("3_j20el")]
 layout_mode = 0
-offset_left = 1512.0
-offset_top = 746.0
-offset_right = 1692.0
-offset_bottom = 926.0
-selected_scale = 1.2
-hover_scale = 1.5
+offset_left = 1664.0
+offset_top = 324.0
+offset_right = 1844.0
+offset_bottom = 504.0
 
 [node name="OldControl" type="Control" parent="." unique_id=143572336]
 process_mode = 4
@@ -195,9 +195,16 @@ metadata/_edit_use_anchors_ = true
 [node name="ValidCastRegion" type="Control" parent="." unique_id=384920538]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 350.0
-offset_top = -2.0
-offset_right = 1250.0
-offset_bottom = 698.0
+offset_left = 200.0
+offset_right = 1400.0
+offset_bottom = 740.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
+
+[node name="HoverPositionControl" type="Control" parent="." unique_id=1900220729]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 800.0
+offset_top = 700.0
+offset_right = 800.0
+offset_bottom = 700.0
