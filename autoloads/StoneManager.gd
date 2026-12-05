@@ -16,6 +16,8 @@ func update_stone_score() -> void:
 	var black_stones: int = 0
 	var white_stones: int = 0
 	for stone in stones:
+		if not is_instance_valid(stone):
+			continue
 		if stone.is_in_group("P1_Scoring"):
 			black_stones += 1
 		if stone.is_in_group("P2_Scoring"):

@@ -38,9 +38,12 @@ func refresh() -> void:
 	_update_scale()
 	_update_fade()
 
+func _can_play() -> bool:
+	return (Global.is_p1_turn or Global.both_players_playing) and not Global.game_is_ending
+
 # Clicks on the card itself: only used to select it.
 func _gui_input(event: InputEvent) -> void:
-	if not selected and _is_left_click(event):
+	if not selected and _is_left_click(event) and _can_play():
 		_select()
 		accept_event()
 
@@ -71,22 +74,31 @@ func _update_cast_region() -> void:
 		return
 	in_cast_region = inside
 	refresh()
+	if in_cast_region:
+		Global.card_aim_started.emit(self)
+	else:
+		Global.card_aim_ended.emit(self)
 
 func _select() -> void:
 	selected = true
 	in_cast_region = _mouse_in_cast_region()
 	refresh()
 	selection_changed.emit(self)
+	if in_cast_region:
+		Global.card_aim_started.emit(self)
 
 func _deselect() -> void:
+	var was_aiming := in_cast_region
 	selected = false
 	in_cast_region = false
 	refresh()
 	selection_changed.emit(self)
+	if was_aiming:
+		Global.card_aim_ended.emit(self)
 
 func _cast() -> void:
-	print("you have casted")
 	selected = false
+	Global.card_cast.emit(self)
 	stone_cast.emit(self)
 	selection_changed.emit(self)
 	queue_free()

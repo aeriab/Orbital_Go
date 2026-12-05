@@ -269,3 +269,8 @@ func update_invert_shader() -> void:
 		# P1 stones are black, P2 stones are white
 		var is_black: bool = scores_for_teams.has("P1_Scoring")
 		stone_material.set_shader_parameter("invert", is_black)
+
+func _exit_tree() -> void:
+	if is_instance_valid(stone_manager):
+		stone_manager.unregister_stone(self)
+		stone_manager.update_stone_score()

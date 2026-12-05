@@ -27,6 +27,13 @@ var p2_throws_left: int = p2_start_turn_throws_amount
 
 var first_stone_is_available: bool = true
 
+
+
+signal card_aim_started(card: StoneCard)
+signal card_aim_ended(card: StoneCard)
+signal card_cast(card: StoneCard)
+
+
 signal p1_throw(amount: int)
 signal p2_throw(amount: int)
 signal p1_throws_amount_updated

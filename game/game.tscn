@@ -49,8 +49,6 @@ p2_start_spot = NodePath("../P2StartLocation")
 trajectory_trace_handler = NodePath("../TrajectoryTraceHandler")
 max_pull_distance = 520.0
 min_pull_distance = 0.0
-rotation_lookahead = 800.0
-ring_color = Color(0.3987929, 0.39879292, 0.3987929, 0.3019608)
 
 [node name="TrajectoryTraceHandler" type="Node2D" parent="." unique_id=1472672657 node_paths=PackedStringArray("trajectory_line")]
 position = Vector2(800, 450)
