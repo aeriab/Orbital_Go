@@ -4,6 +4,13 @@
 [ext_resource type="Script" uid="uid://gd0ukntmtt0" path="res://game/GameUI/hand_control.gd" id="2_h3kmo"]
 [ext_resource type="Shader" uid="uid://pp8mins4qnry" path="res://game/GameUI/vignette_rect.gdshader" id="2_sj0dk"]
 [ext_resource type="PackedScene" uid="uid://dy56al0y2nrgt" path="res://stone_card/StoneCard.tscn" id="3_j20el"]
+[ext_resource type="Shader" uid="uid://cim1t264f1oi1" path="res://game/tooltip_invert.gdshader" id="4_inv01"]
+[ext_resource type="Script" uid="uid://o7ppv85rxktn" path="res://game/GameUI/end_turn_button.gd" id="5_endtn"]
+[ext_resource type="Script" uid="uid://t733etpddftd" path="res://game/GameUI/captures_label.gd" id="6_capts"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blackinv"]
+shader = ExtResource("4_inv01")
+shader_parameter/invert = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sj0dk"]
 shader = ExtResource("2_sj0dk")
@@ -19,10 +26,51 @@ shader_parameter/inner_radius = 0.22
 shader_parameter/outer_radius = 4.14
 shader_parameter/base_color = Color(0, 0, 0, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_endturn"]
+shader = ExtResource("4_inv01")
+shader_parameter/invert = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_endturn_normal"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4117647, 0.4117647, 0.4117647, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_endturn_pressed"]
+bg_color = Color(0.75, 0.75, 0.75, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4117647, 0.4117647, 0.4117647, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_endturn_hover"]
+bg_color = Color(0.88, 0.88, 0.88, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4117647, 0.4117647, 0.4117647, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="GameCanvasLayer" type="CanvasLayer" unique_id=1682578805]
 script = ExtResource("1_ye4fk")
 
-[node name="HandControl" type="Control" parent="." unique_id=1313318574 node_paths=PackedStringArray("valid_cast_region", "hover_position_control")]
+[node name="BlackHand" type="Control" parent="." unique_id=1313318574 node_paths=PackedStringArray("deck_label", "valid_cast_region", "hover_position_control")]
+material = SubResource("ShaderMaterial_blackinv")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,32 +81,70 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_h3kmo")
-valid_cast_region = NodePath("../ValidCastRegion")
-hover_position_control = NodePath("../HoverPositionControl")
+card_scene = ExtResource("3_j20el")
+deck_label = NodePath("../BlackDeckLabel")
+valid_cast_region = NodePath("../BlackValidCastRegion")
+hover_position_control = NodePath("../BlackHoverPositionControl")
 selected_scale = 1.25
 selected_lift_px = 25.0
 hover_scale = 0.25
+tucked_card_spacing = -20.0
+tucked_offset_px = 40.0
+tucked_scale = 0.5
 
-[node name="StoneCard" parent="HandControl" unique_id=229002782 instance=ExtResource("3_j20el")]
+[node name="StoneCard" parent="BlackHand" unique_id=229002782 instance=ExtResource("3_j20el")]
 layout_mode = 0
 offset_left = 49.0
 offset_top = 372.0
 offset_right = 229.0
 offset_bottom = 552.0
 
-[node name="StoneCard2" parent="HandControl" unique_id=1321912511 instance=ExtResource("3_j20el")]
+[node name="StoneCard2" parent="BlackHand" unique_id=1321912511 instance=ExtResource("3_j20el")]
 layout_mode = 0
 offset_left = 721.0
 offset_top = 311.0
 offset_right = 901.0
 offset_bottom = 491.0
 
-[node name="StoneCard3" parent="HandControl" unique_id=1249193132 instance=ExtResource("3_j20el")]
+[node name="StoneCard3" parent="BlackHand" unique_id=1249193132 instance=ExtResource("3_j20el")]
 layout_mode = 0
 offset_left = 1664.0
 offset_top = 324.0
 offset_right = 1844.0
 offset_bottom = 504.0
+
+[node name="WhiteHand" type="Control" parent="." unique_id=1847261953 node_paths=PackedStringArray("deck_label", "valid_cast_region", "hover_position_control")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 39.0
+offset_bottom = -656.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_h3kmo")
+is_black_hand = false
+at_top = true
+card_scene = ExtResource("3_j20el")
+deck_label = NodePath("../WhiteDeckLabel")
+valid_cast_region = NodePath("../WhiteValidCastRegion")
+hover_position_control = NodePath("../WhiteHoverPositionControl")
+selected_scale = 1.25
+selected_lift_px = 25.0
+hover_scale = 0.25
+tucked_card_spacing = -20.0
+tucked_offset_px = 40.0
+tucked_scale = 0.5
+
+[node name="StoneCard" parent="WhiteHand" unique_id=604118275 instance=ExtResource("3_j20el")]
+layout_mode = 0
+
+[node name="StoneCard2" parent="WhiteHand" unique_id=1138470926 instance=ExtResource("3_j20el")]
+layout_mode = 0
+
+[node name="StoneCard3" parent="WhiteHand" unique_id=387215640 instance=ExtResource("3_j20el")]
+layout_mode = 0
 
 [node name="OldControl" type="Control" parent="." unique_id=143572336]
 process_mode = 4
@@ -192,7 +278,7 @@ text = "Black's Turn"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="ValidCastRegion" type="Control" parent="." unique_id=384920538]
+[node name="BlackValidCastRegion" type="Control" parent="." unique_id=384920538]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 200.0
@@ -201,10 +287,129 @@ offset_bottom = 740.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 
-[node name="HoverPositionControl" type="Control" parent="." unique_id=1900220729]
+[node name="BlackHoverPositionControl" type="Control" parent="." unique_id=1900220729]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 800.0
 offset_top = 700.0
 offset_right = 800.0
 offset_bottom = 700.0
+
+[node name="WhiteValidCastRegion" type="Control" parent="." unique_id=1960347712]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 200.0
+offset_top = 160.0
+offset_right = 1400.0
+offset_bottom = 900.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="WhiteHoverPositionControl" type="Control" parent="." unique_id=742913058]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 800.0
+offset_top = 200.0
+offset_right = 800.0
+offset_bottom = 200.0
+
+[node name="EndTurnButton" type="Button" parent="." unique_id=1574032861]
+material = SubResource("ShaderMaterial_endturn")
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -40.0
+offset_right = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+grow_vertical = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_endturn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_endturn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_endturn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_endturn_normal")
+text = "End Black's Turn"
+script = ExtResource("5_endtn")
+
+[node name="WhiteCapturesLabel" type="Label" parent="." unique_id=1290457731]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 40.0
+offset_top = -70.0
+offset_right = 440.0
+offset_bottom = -20.0
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 34
+text = "White Captures: 0 / 5"
+vertical_alignment = 1
+script = ExtResource("6_capts")
+is_black = false
+
+[node name="BlackCapturesLabel" type="Label" parent="." unique_id=318845207]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 40.0
+offset_top = 20.0
+offset_right = 440.0
+offset_bottom = 70.0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.69, 0.69, 0.69, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 34
+text = "Black Captures: 0 / 5"
+vertical_alignment = 1
+script = ExtResource("6_capts")
+
+[node name="WhiteDeckLabel" type="Label" parent="." unique_id=1702963348]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -375.0
+offset_right = -40.0
+offset_bottom = -325.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "Stones left: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BlackDeckLabel" type="Label" parent="." unique_id=866301542]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = 310.0
+offset_right = -40.0
+offset_bottom = 360.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.69, 0.69, 0.69, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "Stones left: 0"
+horizontal_alignment = 1
+vertical_alignment = 1

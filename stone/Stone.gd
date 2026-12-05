@@ -193,11 +193,13 @@ func on_captured() -> void:
 		remove_from_group("P1_Scoring")
 		remove_from_group("P1_Capturing")
 		assign_team(Global.white_fill_color, Global.white_outline_color, ["P2_Scoring"], ["P2_Capturing"])
+		Global.register_capture(false)
 		
 	elif is_in_group("P2_Scoring"):
 		remove_from_group("P2_Scoring")
 		remove_from_group("P2_Capturing")
 		assign_team(Global.black_fill_color, Global.black_outline_color, ["P1_Scoring"], ["P1_Capturing"])
+		Global.register_capture(true)
 		
 	
 	get_tree().call_group("rope_joint", "evaluate_connection_color")

@@ -85,6 +85,25 @@ var p2_rope_score: int = 0
 
 signal update_total_score()
 
+# ------ Captures & Stone Supply ------
+# Both of these are overwritten at game start by the exports on GameCanvasLayer.
+var captures_to_win: int = 5
+var stones_per_color: int = 20
+
+# A capture is credited to the player whose color the captured stone turns into.
+var p1_captures: int = 0
+var p2_captures: int = 0
+signal captures_changed()
+
+# Stones each player can still throw (deck + hand). Starts at stones_per_color
+# minus that color's stones already placed on the board at game start.
+var p1_stones_left: int = 0
+var p2_stones_left: int = 0
+signal stones_left_changed()
+
+# Set once the winner is known, so later captures can't change the result.
+var _result_locked: bool = false
+
 var wait_for_game_over_time: float = 2.0
 var game_is_ending: bool = false
 signal game_over()
@@ -136,6 +155,12 @@ func reset_game_state():
 	
 	game_is_ending = false
 	game_still_going = true
+
+	p1_captures = 0
+	p2_captures = 0
+	_result_locked = false
+	reset_stones_left()
+	captures_changed.emit()
 	
 	# Update UI: Re-enable buttons and refresh labels
 	buttons_reset.emit()
@@ -157,31 +182,74 @@ func _on_debug_param_changed(param_name: String, value: float) -> void:
 		gravity = value
 
 
+# The stones in a player's hand are what limit their throws, and the turn
+# only passes when they press the End Turn button (see end_turn()).
 func p1_throw_stones(amount: int):
-	#if (amount <= p1_throws_left && amount <= p1_total_throws_left):
-	if (amount <= p1_throws_left):
-		p1_throws_left -= amount
-		#p1_total_throws_left -= amount
-		#check_for_game_over()
-		
-		if (p1_throws_left <= 0):
-			p1_throws_left = p1_start_turn_throws_amount
-			is_p1_turn = false
-			turn_passed_to_p2.emit()
-		
-		p1_throw.emit(amount)
-		p1_throws_amount_updated.emit()
+	p1_stones_left = maxi(p1_stones_left - amount, 0)
+	stones_left_changed.emit()
+	p1_throw.emit(amount)
+	p1_throws_amount_updated.emit()
+	_check_all_stones_used()
 
 func p2_throw_stones(amount: int):
-	if (amount <= p2_throws_left):
-		p2_throws_left -= amount
-		
-		if (p2_throws_left <= 0):
-			p2_throws_left = p2_start_turn_throws_amount
-			is_p1_turn = true
-			turn_passed_to_p1.emit()
-		
-		p2_throw.emit(amount)
+	p2_stones_left = maxi(p2_stones_left - amount, 0)
+	stones_left_changed.emit()
+	p2_throw.emit(amount)
+	p2_throws_amount_updated.emit()
+	_check_all_stones_used()
+
+func reset_stones_left() -> void:
+	p1_stones_left = stones_per_color - black_start_stone_count
+	p2_stones_left = stones_per_color - white_start_stone_count
+	stones_left_changed.emit()
+
+# Called when a stone changes color. captured_by_black is true when a white
+# stone was turned black.
+func register_capture(captured_by_black: bool) -> void:
+	if _result_locked or not game_still_going:
+		return
+	if captured_by_black:
+		p1_captures += 1
+	else:
+		p2_captures += 1
+	captures_changed.emit()
+
+	# First to captures_to_win wins on the spot.
+	if p1_captures >= captures_to_win or p2_captures >= captures_to_win:
+		_lock_result()
+		_end_game()
+
+# Once every stone has been thrown, wait for the board to settle, then the
+# player with the most captures wins.
+func _check_all_stones_used() -> void:
+	if p1_stones_left <= 0 and p2_stones_left <= 0:
+		_end_game()
+
+func _lock_result() -> void:
+	_result_locked = true
+	draw_occurred = p1_captures == p2_captures
+	p1_won = p1_captures > p2_captures
+
+func _end_game() -> void:
+	if game_is_ending:
+		return
+	game_is_ending = true
+	await get_tree().create_timer(wait_for_game_over_time).timeout
+	tally_score()
+
+# Passes the turn to the other player. Called by the End Turn button.
+func end_turn() -> void:
+	if game_is_ending:
+		return
+	if is_p1_turn:
+		p1_throws_left = p1_start_turn_throws_amount
+		is_p1_turn = false
+		turn_passed_to_p2.emit()
+		p1_throws_amount_updated.emit()
+	else:
+		p2_throws_left = p2_start_turn_throws_amount
+		is_p1_turn = true
+		turn_passed_to_p1.emit()
 		p2_throws_amount_updated.emit()
 
 func update_stone_score(p1_stones: int, p2_stones: int) -> void:
@@ -201,15 +269,10 @@ func _on_update_total_score() -> void:
 func _on_turn_passed_to_p1() -> void:
 	next_round()
 
+# Rounds no longer end the game; captures and running out of stones do.
 func next_round() -> void:
-	if cur_round >= final_round:
-#		Await line of code here TODO
-		game_is_ending = true
-		await get_tree().create_timer(wait_for_game_over_time).timeout
-		tally_score()
-	else:
-		cur_round += 1
-		round_changed.emit()
+	cur_round += 1
+	round_changed.emit()
 
 func change_round(new_round: int) -> void:
 	cur_round = new_round
@@ -220,9 +283,9 @@ func change_zone_radius(new_radius: float) -> void:
 	zone_radius_changed.emit(zone_radius)
 
 func tally_score() -> void:
+	if not _result_locked:
+		_lock_result()
 	game_still_going = false
-	draw_occurred = p1_total_score == p2_total_score
-	p1_won = p1_total_score > p2_total_score
 	
 	game_over.emit()
 

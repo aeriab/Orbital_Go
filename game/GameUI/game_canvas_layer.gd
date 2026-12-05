@@ -1,5 +1,18 @@
 extends CanvasLayer
 
+# --- Game Rules ---
+# First player to this many captures wins.
+@export var captures_to_win: int = 2
+# Total stones of each color that end up on the board: the stones placed at
+# game start (Global.black/white_start_stone_count) plus each player's deck.
+@export var stones_per_color: int = 20
+
+func _enter_tree() -> void:
+	# Runs before the hands and labels are ready, so they see these values.
+	Global.captures_to_win = captures_to_win
+	Global.stones_per_color = stones_per_color
+	Global.reset_stones_left()
+
 
 
 

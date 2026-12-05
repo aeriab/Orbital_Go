@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bl887oknk2qod" path="res://stone/WhiteSmallBasic/StoneWhiteSmallBasic(0).png" id="3_8u0nj"]
 
 [node name="StoneCard" type="Control" unique_id=229002782 node_paths=PackedStringArray("descriptive_sprite", "simple_sprite")]
+use_parent_material = true
 custom_minimum_size = Vector2(180, 0)
 layout_mode = 3
 anchors_preset = 0
@@ -16,11 +17,13 @@ descriptive_sprite = NodePath("StoneWhiteBasic")
 simple_sprite = NodePath("StoneWhiteSmallBasic")
 
 [node name="StoneWhiteSmallBasic" type="Sprite2D" parent="." unique_id=416810316]
+use_parent_material = true
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_8u0nj")
 offset = Vector2(180, 180)
 
 [node name="StoneWhiteBasic" type="Sprite2D" parent="." unique_id=1137359071]
+use_parent_material = true
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_8u0nj")
 offset = Vector2(180, 180)

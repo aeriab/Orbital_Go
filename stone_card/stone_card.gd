@@ -39,7 +39,7 @@ func refresh() -> void:
 	_update_fade()
 
 func _can_play() -> bool:
-	return (Global.is_p1_turn or Global.both_players_playing) and not Global.game_is_ending
+	return hand.is_my_turn() and not Global.game_is_ending
 
 # Clicks on the card itself: only used to select it.
 func _gui_input(event: InputEvent) -> void:
@@ -108,10 +108,12 @@ func _target_position() -> Vector2:
 		var target := hand.hover_position_control
 		var center_global := target.global_position + target.size / 2.0
 		var center_local := hand.get_global_transform().affine_inverse() * center_global
+		# The hand may still be sliding; aim relative to where it will stop.
+		center_local -= hand.resting_position() - hand.position
 		return center_local - size / 2.0
 	if selected:
 		# Also cancel out the hand being lowered, so the lift is measured on screen.
-		return home_position + Vector2(0, -(hand.selected_lift_px + hand.hand_lower_px))
+		return home_position + Vector2(0, hand.toward_center() * (hand.selected_lift_px + hand.hand_lower_px))
 	return home_position
 
 func _target_scale() -> float:
@@ -119,9 +121,11 @@ func _target_scale() -> float:
 		return hand.hover_scale
 	if selected:
 		return hand.selected_scale
+	if hand.tucked:
+		return hand.tucked_scale
 	if hand.has_selection:
 		return 1.0 - hand.other_cards_scale_reduction
-	if hovered:
+	if hovered and _can_play():
 		return hand.selected_scale
 	return 1.0
 
@@ -135,12 +139,15 @@ func _set_hovered(value: bool) -> void:
 	hovered = value
 	_update_scale()
 
-func _update_scale() -> void:
+func _update_scale(instant := false) -> void:
 	var target := _target_scale()
 	if scale_tween:
 		scale_tween.kill()
-	scale_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	scale_tween.tween_property(self, "scale", Vector2.ONE * target, hand.duration)
+	if instant:
+		scale = Vector2.ONE * target
+	else:
+		scale_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		scale_tween.tween_property(self, "scale", Vector2.ONE * target, hand.duration)
 	z_index = 1 if selected or target > 1.0 else 0
 
 func _update_fade() -> void:
