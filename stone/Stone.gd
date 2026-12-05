@@ -96,6 +96,10 @@ func stone_acceleration(pos: Vector2) -> Vector2:
 
 func _on_body_entered(body: Node) -> void:
 	# Ensure we only connect to other stones that are connectable
+	# Frozen stones are aiming previews that get deleted if the aim is cancelled,
+	# so they must not connect (or take part in captures).
+	if freeze or (body is RigidBody2D and body.freeze):
+		return
 	if body is Stone and body.is_in_group("connectable"):
 		# ID check prevents double-creation of joints between the same two stones
 		if get_instance_id() < body.get_instance_id():

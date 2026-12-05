@@ -44,7 +44,7 @@ func changeToWhite() -> void:
 	LineWidth = white_width
 
 func evaluate_connection_color() -> void:
-	if body1 and body2:
+	if is_instance_valid(body1) and is_instance_valid(body2):
 		if (body1.is_in_group("P1_Scoring")):
 			if (body2.is_in_group("P1_Scoring")):
 				changeToBlack()
@@ -60,6 +60,10 @@ func change_line_color(new_color: Color) -> void:
 	LineColor = new_color
 
 func _physics_process(_delta: float) -> void:
+	# A connected stone was deleted: this rope has nothing left to hold.
+	if not is_instance_valid(body1) or not is_instance_valid(body2):
+		queue_free()
+		return
 	var diff := body2.global_position - body1.global_position
 	var dist := diff.length()
 	if dist > disconnect_distance:
@@ -103,7 +107,7 @@ func _physics_process(_delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	if body1 and body2:
+	if is_instance_valid(body1) and is_instance_valid(body2):
 		var dir: Vector2 = (body2.global_position - body1.global_position).normalized()
 		var local_start := to_local(body1.global_position)
 		draw_line(local_start, local_start + dir * pull_back_distance, LineColor, LineWidth)
